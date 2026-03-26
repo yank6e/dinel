@@ -2,10 +2,10 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Dinel - Доставка еды</title>
     <link rel="stylesheet" href="/style.css">
-    <!-- Подключаем Telegram WebApp SDK первым -->
+    <!-- Подключаем Telegram WebApp SDK -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <!-- Подключаем app.js с defer -->
     <script src="/app.js" defer></script>
@@ -17,6 +17,27 @@
         .category-btn:active {
             transform: scale(0.98);
         }
+        
+        /* Улучшаем header */
+        header {
+            padding: 30px 20px;
+        }
+        
+        .logo {
+            width: 100px;
+            height: 100px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        header h1 {
+            font-size: 28px;
+            font-weight: 700;
+        }
+        
+        header p {
+            font-size: 16px;
+            color: #888;
+        }
     </style>
 </head>
 <body>
@@ -24,12 +45,12 @@
         <header>
             <img src="/assets/logo.jpg" alt="Dinel" class="logo">
             <h1>Dinel - Доставка еды</h1>
-            <p>Быстро, вкусно, надежно</p>
+            <p>Быстро, вкусно, надежно 🚀</p>
         </header>
 
         <main>
             <section class="categories">
-                <h2>Выберите категорию:</h2>
+                <h2>🍽️ Выберите категорию:</h2>
                 <div class="category-buttons">
                     <button class="category-btn" data-category="burgers" id="burgers-btn">
                         🍔 Бургеры
@@ -53,65 +74,5 @@
             </button>
         </div>
     </div>
-
-    <!-- Скрипт инициализации -->
-    <script>
-        // Ждем полной загрузки DOM
-        document.addEventListener('DOMContentLoaded', function() {
-            // Проверяем доступность функций навигации
-            console.log('Проверка функций:', {
-                openCategory: typeof window.openCategory,
-                openCart: typeof window.openCart
-            });
-
-            // Вешаем обработчики через делегирование событий
-            document.addEventListener('click', function(e) {
-                // Обработка кнопок категорий
-                if (e.target.closest('.category-btn')) {
-                    const btn = e.target.closest('.category-btn');
-                    const category = btn.dataset.category;
-                    console.log('Выбрана категория:', category);
-                    
-                    if (typeof window.openCategory === 'function') {
-                        window.openCategory(category);
-                    } else {
-                        console.error('Функция openCategory не доступна');
-                        // Fallback для тестирования вне Telegram
-                        window.location.href = `/menu/index.html?category=${encodeURIComponent(category)}`;
-                    }
-                }
-
-                // Обработка кнопки корзины
-                if (e.target.id === 'cart-btn' || e.target.closest('#cart-btn')) {
-                    console.log('Открытие корзины');
-                    
-                    if (typeof window.openCart === 'function') {
-                        window.openCart();
-                    } else {
-                        console.error('Функция openCart не доступна');
-                        // Fallback для тестирования вне Telegram
-                        window.location.href = '/cart/index.html';
-                    }
-                }
-
-                // Обработка кнопки оформления заказа
-                if (e.target.id === 'checkout-btn' || e.target.closest('#checkout-btn')) {
-                    console.log('Оформление заказа');
-                    
-                    if (typeof window.sendOrderToBot === 'function') {
-                        window.sendOrderToBot();
-                    } else {
-                        console.error('Функция sendOrderToBot не доступна');
-                        alert('Функция оформления заказа недоступна');
-                    }
-                }
-            });
-
-            // Инициализация корзины
-            if (typeof window.updateCartCount === 'function') {
-                window.updateCartCount();
-            }
-        });
-    </script>
 </body>
 </html>

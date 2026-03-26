@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // 4. Установка заголовка
-    const titles = { burgers: 'Бургеры', pizza: 'Пицца', sushi: 'Суши' };
+    const titles = { burgers: '🍔 Бургеры', pizza: '🍕 Пицца', sushi: '🍣 Суши' };
     document.getElementById('category-title').textContent = titles[category] || 'Меню';
 
     // 5. Рендер меню
@@ -37,7 +37,7 @@ function renderMenu(category) {
         const itemElement = document.createElement('div');
         itemElement.className = 'menu-item';
         itemElement.innerHTML = `
-            <img src="/assets/${item.image}" alt="${item.name}">
+            <img src="/assets/${item.image}" alt="${item.name}" loading="lazy">
             <div class="item-info">
                 <span class="item-name">${item.name}</span>
                 <span class="item-price">${item.price} ₽</span>
@@ -49,12 +49,13 @@ function renderMenu(category) {
         container.appendChild(itemElement);
     });
 
-    // Вешаем обработчики на кнопки
-    document.querySelectorAll('.add-to-cart').forEach(btn => {
-        btn.addEventListener('click', () => {
+    // Вешаем обработчики на кнопки через делегирование
+    container.addEventListener('click', (e) => {
+        const btn = e.target.closest('.add-to-cart');
+        if (btn) {
             const itemId = parseInt(btn.dataset.id);
             const category = btn.dataset.category;
             window.addToCart(itemId, category);
-        });
+        }
     });
 }
